@@ -2,9 +2,9 @@
 
 Field names mirror the wire format exactly (``workspace_id``, ``memory_id``,
 ``source_refs``); the one deliberate exception is ``GraphResult.entityLinks``,
-which is camelCase on the wire. Renaming fields in the SDK would break the
-ability to diff a Python call against the equivalent TypeScript or MCP call,
-which is the whole point of keeping the surfaces identical.
+which is camelCase on the wire. Renaming fields would break the ability to diff a
+Python call against the equivalent TypeScript, REST, or MCP call; the surfaces
+share wire names even where their methods differ.
 
 These TypedDicts are the SDK's canonical public contract: responses are plain
 dictionaries, so nothing is lost in translation and no runtime model library is

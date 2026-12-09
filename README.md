@@ -96,8 +96,11 @@ kiomon = Kiomon(token=lambda: get_kiomon_token_for(user))
 
 ## The 12 verbs
 
-The Python method names are the hosted MCP tool names, so a capability you have in an
-agent you also have here.
+Eleven of these methods map directly to hosted MCP tools. `explore_memory_graph`
+wraps the graph route that MCP reaches through `get_memory` with `depth` and
+`relation`. The MCP server adds live-source tools and uses the `save_document` /
+`list_memories` names; the SDK reaches document capture and listing through
+`ingest_document` / `list_documents`.
 
 | Method | What it does |
 |---|---|
@@ -113,6 +116,9 @@ agent you also have here.
 | `record_outcome(outcome=…, items=…)` | Report whether retrieved memories helped |
 | `list_workspaces()` | Every workspace this credential can reach |
 | `select_workspace(id)` | Bind the client to a workspace (chainable) |
+
+`explore_memory_graph` is SDK-only as a method. MCP walks the same graph through
+`get_memory` when you pass `depth` or `relation`.
 
 Writes go through the same **write gate** as the dashboard: a high-confidence learning
 may activate immediately, anything uncertain lands in the Review Inbox rather than
