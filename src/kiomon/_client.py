@@ -1,10 +1,10 @@
 """Kiomon SDK — synchronous client.
 
-The public vocabulary is the 12 memory-native verbs, mirroring Kiomon's hosted
-MCP toolset method for method (the Python names are the snake_case MCP tool
-names), so a developer can move between Python, TypeScript and an agent without
-relearning anything. Every verb maps onto an existing REST endpoint; the SDK
-adds typing, retries, idempotency and stable error codes.
+The public vocabulary is 12 memory verbs. Eleven map one-to-one to hosted MCP
+tools; :meth:`~Kiomon.explore_memory_graph` wraps the graph route that MCP
+reaches through ``get_memory`` with ``depth`` and ``relation``. Every verb maps
+onto an existing REST endpoint; the SDK adds typing, retries, idempotency and
+stable error codes.
 
 Four further verbs — :meth:`~Kiomon.create_workspace`,
 :meth:`~Kiomon.ingest_document`, :meth:`~Kiomon.list_documents` and
